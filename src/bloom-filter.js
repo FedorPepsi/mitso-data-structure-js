@@ -13,10 +13,10 @@ export default class BloomFilter {
     const hashValues = this.getHashValues(item);
     for (let i = 0; i < hashValues.length; i++) {
       if (!this.storage.getValue(hashValues[i])) {
-        return false; // хотя бы один бит = 0 -> точно нет
+        return false; 
       }
     }
-    return true; // все биты = 1 -> возможно есть
+    return true; 
   }
 
   createStore(size) {
@@ -39,7 +39,7 @@ export default class BloomFilter {
     for (let i = 0; i < item.length; i++) {
       const char = item.charCodeAt(i);
       hash = (hash << 5) + hash + char;
-      hash &= hash; // приводим к 32-битному числу
+      hash &= hash; 
       hash = Math.abs(hash);
     }
     return hash % this.size;

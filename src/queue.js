@@ -2,8 +2,8 @@ import { ListNode } from '../extensions/list-node.js';
 
 export default class Queue {
   constructor() {
-    this.head = null; // начало очереди
-    this.tail = null; // конец очереди
+    this.head = null;
+    this.tail = null; 
   }
 
   getUnderlyingList() {

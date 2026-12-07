@@ -18,7 +18,7 @@ export default class BinarySearchTree {
     let current = this.rootNode;
     while (true) {
       if (data === current.data) {
-        return; // дубликаты не добавляем
+        return;
       }
       if (data < current.data) {
         if (current.left === null) {
@@ -78,7 +78,6 @@ export default class BinarySearchTree {
   }
 }
 
-// Рекурсивно удаляет узел и возвращает новый корень поддерева
 function removeNode(node, data) {
   if (node === null) {
     return null;
@@ -91,17 +90,16 @@ function removeNode(node, data) {
     node.right = removeNode(node.right, data);
     return node;
   }
-  // нашли узел
   if (node.left === null && node.right === null) {
-    return null; // лист
+    return null; 
   }
   if (node.left === null) {
-    return node.right; // только правый потомок
+    return node.right;
   }
   if (node.right === null) {
-    return node.left; // только левый потомок
+    return node.left; 
   }
-  // два потомка: берём минимум из правого поддерева
+
   let minNode = node.right;
   while (minNode.left !== null) {
     minNode = minNode.left;
